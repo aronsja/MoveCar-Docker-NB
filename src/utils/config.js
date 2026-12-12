@@ -7,6 +7,24 @@ const CONFIG = {
     RATE_LIMIT_TTL: 60    
 };
 
+const OWNER_REPLIES = [
+    {
+        type: 'now',
+        label: '马上到',
+        text: '马上过来挪车，请稍等'
+    },
+    {
+        type: '5min',
+        label: '5分钟到',
+        text: '预计5分钟内到达，请稍等'
+    },
+    {
+        type: '10min',
+        label: '10分钟到',
+        text: '预计10分钟内到达，请稍等'
+    }
+];
+
 async function getSystemSettings() {
     try {
         const data = await redisClient.hGetAll('movecar:settings:system');
