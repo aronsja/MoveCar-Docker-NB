@@ -50,4 +50,10 @@ async function getBaseDomain() {
     return ""; // 强制要求后台配置
 }
 
-module.exports = { CONFIG, getSystemSettings, getUserConfig, getBaseDomain };
+module.exports = {
+    CONFIG,
+    OWNER_REPLIES,
+    getSystemSettings,
+    getUserConfig,
+    getBaseDomain
+};
