@@ -1,4 +1,5 @@
 // src/routes/api.js
+const crypto = require('node:crypto');
 const express = require('express');
 const router = express.Router();
 const redisClient = require('../utils/redis');
