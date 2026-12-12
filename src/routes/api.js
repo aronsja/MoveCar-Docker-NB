@@ -58,7 +58,10 @@ router.post('/notify', async (req, res) => {
         const carTitle = config.carTitle || '车主';
         const domain = await getBaseDomain();
         const safeDomain = domain || `${req.protocol}://${req.get('host')}`;
-        const confirmUrl = `${safeDomain}/owner-confirm?u=${userKey}`;
+        const ownerToken = crypto.randomBytes(32).toString('hex');
+
+        const confirmUrl =
+          `${safeDomain}/owner-confirm?u=${encodeURIComponent(userKey)}` + `&t=${ownerToken}`;
 
         const notifyTitle = `🚗 挪车请求：${carTitle}`;
         const notifyContent = `💬 留言内容：${body.message || '车旁有人等待，请速来挪车。'}`;
